@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pak-Sar-Land - Villas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Helvetica Neue", Arial, sans-serif; 
+            line-height: 1.4; 
+            color: #2c2c2c; 
+            background-image: url('https://images.unsplash.com/photo-1759323050124-eb669cec0b72?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2FyYWNoaSUyMGNpdHklMjB2aWV3fGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Header */
+        .header { background: #fff; border-bottom: 1px solid #e6e6e6; padding: 16px 0; }
+        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 28px; font-weight: 700; color: #d32f2f; }
+        .tagline { font-size: 18px; font-weight: bold; color: #666; margin-left: 20px; }
+        
+        /* Navigation */
+        .nav { background: #fff; border-bottom: 1px solid #e6e6e6; }
+        .nav-content { max-width: 1200px; margin: 0 auto; display: flex; }
+        .nav-tab { padding: 16px 24px; border: none; background: none; color: #666; font-size: 14px; font-weight: 500; cursor: pointer; border-bottom: 3px solid transparent; text-decoration: none; }
+        .nav-tab.active { color: #d32f2f; border-bottom-color: #d32f2f; }
+        .nav-tab:hover { color: #d32f2f; }
+        .home-icon { font-size: 16px; }
+        
+        /* Main Content */
+        .main { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+        .section-title { font-size: 24px; font-weight: 600; color: #2c2c2c; margin-bottom: 24px; }
+        
+        /* Property Grid */
+        .property-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .property-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: box-shadow 0.2s; }
+        .property-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .property-image { height: 200px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 14px; position: relative; overflow: hidden; }
+        .image-gallery { display: flex; width: 100%; height: 100%; }
+        .image-gallery img { width: 100%; height: 100%; object-fit: cover; }
+        .image-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 5px 8px; cursor: pointer; font-size: 12px; }
+        .image-nav.prev { left: 5px; }
+        .image-nav.next { right: 5px; }
+        .image-counter { position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.7); color: white; padding: 2px 6px; font-size: 10px; border-radius: 3px; }
+        .property-details { padding: 16px; }
+        .property-price { font-size: 20px; font-weight: 700; color: #2c2c2c; margin-bottom: 4px; }
+        .property-address { font-size: 14px; color: #666; margin-bottom: 8px; }
+        .property-specs { display: flex; gap: 16px; margin-bottom: 12px; }
+        .spec { font-size: 14px; color: #666; }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+        .status-badge.available { background: #e8f5e8; color: #2e7d32; }
+        .edit-btn { background: #f39c12; color: white; padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; margin-top: 8px; }
+        .edit-btn:hover { background: #e67e22; }
+        .edit-form { display: none; background: #f8f9fa; padding: 10px; margin-top: 10px; border-radius: 4px; }
+        .edit-input { width: 100%; padding: 6px; margin: 4px 0; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+        .save-btn { background: #27ae60; color: white; padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; margin-right: 5px; }
+        .cancel-btn { background: #95a5a6; color: white; padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; }
+        .image-upload { width: 100%; padding: 6px; margin: 4px 0; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+        .paste-area { width: 100%; height: 60px; border: 2px dashed #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #666; margin: 4px 0; cursor: pointer; }
+        .paste-area:hover { border-color: #999; }
+        .image-preview { display: flex; gap: 5px; margin: 5px 0; flex-wrap: wrap; }
+        .image-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 3px; border: 1px solid #ddd; position: relative; }
+        .remove-img { position: absolute; top: -5px; right: -5px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; }
+        .login-section { position: absolute; top: 20px; right: 20px; }
+        .login-form { display: flex; gap: 10px; align-items: center; }
+        .login-input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; width: 100px; }
+        .login-btn { background: #3498db; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .logout-btn { background: #e74c3c; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .welcome-banner { background: #2ecc71; color: white; padding: 8px 16px; border-radius: 4px; font-size: 12px; font-weight: 500; margin-right: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center;">
+                <div class="logo">Pak-Sar-Land</div>
+                <div class="tagline">Karachi's Real Estate, Simplified and Supercharged</div>
+            </div>
+            <div class="login-section">
+                <div id="loginForm" class="login-form">
+                    <input type="text" class="login-input" id="username" placeholder="Username">
+                    <input type="password" class="login-input" id="password" placeholder="Password">
+                    <button class="login-btn" onclick="login()">Login</button>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <div id="welcomeBanner" class="welcome-banner">Welcome Ahad</div>
+                    <button id="logoutBtn" class="logout-btn" style="display: none;" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="rental-management.html" class="nav-tab"><span class="home-icon">⌂</span> Home</a>
+            <a href="plots.html" class="nav-tab">Plots</a>
+            <a href="flats.html" class="nav-tab">Flats</a>
+            <a href="villas.html" class="nav-tab active">Villas</a>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div>
+            <h2 class="section-title">Villas For Sale</h2>
+            <p style="font-size: 16px; color: #666; margin-bottom: 24px;">Finding you the best deals around all over Karachi.</p>
+            <div class="property-grid" id="villasGrid"></div>
+        </div>
+    </main>
+
+    <script>
+        const saleProperties = JSON.parse(localStorage.getItem('saleProperties')) || [];
+        const villas = JSON.parse(localStorage.getItem('villasData')) || [
+            { address: 'DHA Phase 8, Sector A', price: 85000000, bedrooms: 5, bathrooms: 4, size: '1 Kanal' },
+            { address: 'Bahria Town Karachi, Precinct 31', price: 65000000, bedrooms: 4, bathrooms: 3, size: '500 sq yards' },
+            { address: 'Defence Phase 2, Block C', price: 120000000, bedrooms: 6, bathrooms: 5, size: '2 Kanal' },
+            { address: 'Clifton Block 4, Sea Facing', price: 150000000, bedrooms: 7, bathrooms: 6, size: '3 Kanal' }
+        ];
+
+        function renderVillas() {
+            const grid = document.getElementById('villasGrid');
+            const allVillas = [...villas, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('villa'))];
+            const isAdmin = localStorage.getItem('adminLoggedIn') === 'true';
+            grid.innerHTML = allVillas.map((villa, index) => `
+                <div class="property-card">
+                    <div class="property-image">
+                        ${villa.images && villa.images.length > 0 ? 
+                            `<div class="image-gallery">
+                                <img src="${villa.images[0]}" id="img-${index}">
+                                ${villa.images.length > 1 ? `<button class="image-nav prev" onclick="prevImage(${index})">‹</button><button class="image-nav next" onclick="nextImage(${index})">›</button><div class="image-counter"><span id="counter-${index}">1</span>/${villa.images.length}</div>` : ''}
+                            </div>` : 
+                            (villa.image ? `<img src="${villa.image}" style="width:100%;height:100%;object-fit:cover;">` : 'Villa Image')
+                        }
+                    </div>
+                    <div class="property-details">
+                        <div class="property-price">PKR ${villa.price.toLocaleString()}</div>
+                        <div class="property-address">${villa.address}</div>
+                        <div class="property-specs">
+                            <span class="spec">${villa.bedrooms} bed</span>
+                            <span class="spec">${villa.bathrooms} bath</span>
+                            <span class="spec">${villa.size || villa.squareFeet + ' sqft'}</span>
+                        </div>
+                        ${villa.details ? `<p style="font-size: 12px; color: #666; margin: 8px 0;"><strong>Details:</strong> ${villa.details}</p>` : ''}
+                        <span class="status-badge available">AVAILABLE</span>
+                        ${isAdmin ? `<button class="edit-btn" onclick="editVilla(${index})">Edit</button>` : ''}
+                        <div id="edit-${index}" class="edit-form">
+                            <input type="text" class="edit-input" id="address-${index}" placeholder="Address" value="${villa.address}">
+                            <input type="text" class="edit-input" id="price-${index}" placeholder="Price" value="${villa.price}">
+                            <input type="number" class="edit-input" id="bedrooms-${index}" placeholder="Bedrooms" value="${villa.bedrooms}">
+                            <input type="number" class="edit-input" id="bathrooms-${index}" placeholder="Bathrooms" value="${villa.bathrooms}" step="0.5">
+                            <input type="text" class="edit-input" id="size-${index}" placeholder="Size" value="${villa.size || villa.squareFeet + ' sqft'}">
+                            <textarea class="edit-input" id="details-${index}" placeholder="Details" rows="2">${villa.details || ''}</textarea>
+                            <input type="file" class="image-upload" id="file-${index}" accept="image/*" multiple onchange="handleFileUpload(${index})">
+                            <div class="paste-area" id="paste-${index}" onclick="document.getElementById('file-${index}').click()">Click to upload or paste images (Ctrl+V) - Max 5</div>
+                            <div class="image-preview" id="preview-${index}"></div>
+                            <button class="save-btn" onclick="saveVilla(${index})">Save</button>
+                            <button class="cancel-btn" onclick="cancelEdit(${index})">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function editVilla(index) {
+            const allVillas = [...villas, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('villa'))];
+            const villa = allVillas[index];
+            window[`imageData_${index}`] = [...(villa.images || (villa.image ? [villa.image] : []))];
+            document.getElementById(`edit-${index}`).style.display = 'block';
+            updateImagePreview(index);
+            setupPasteListener(index);
+        }
+        
+        function setupPasteListener(index) {
+            document.addEventListener('paste', function(e) {
+                if (document.getElementById(`edit-${index}`).style.display === 'block') {
+                    const items = e.clipboardData.items;
+                    for (let item of items) {
+                        if (item.type.indexOf('image') !== -1) {
+                            const file = item.getAsFile();
+                            convertToBase64(file, index);
+                        }
+                    }
+                }
+            });
+        }
+        
+        let currentImageIndex = {};
+        
+        function prevImage(index) {
+            const villa = [...villas, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('villa'))][index];
+            if (!villa.images || villa.images.length <= 1) return;
+            currentImageIndex[index] = (currentImageIndex[index] || 0) - 1;
+            if (currentImageIndex[index] < 0) currentImageIndex[index] = villa.images.length - 1;
+            document.getElementById(`img-${index}`).src = villa.images[currentImageIndex[index]];
+            document.getElementById(`counter-${index}`).textContent = currentImageIndex[index] + 1;
+        }
+        
+        function nextImage(index) {
+            const villa = [...villas, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('villa'))][index];
+            if (!villa.images || villa.images.length <= 1) return;
+            currentImageIndex[index] = (currentImageIndex[index] || 0) + 1;
+            if (currentImageIndex[index] >= villa.images.length) currentImageIndex[index] = 0;
+            document.getElementById(`img-${index}`).src = villa.images[currentImageIndex[index]];
+            document.getElementById(`counter-${index}`).textContent = currentImageIndex[index] + 1;
+        }
+        
+        function handleFileUpload(index) {
+            const files = document.getElementById(`file-${index}`).files;
+            window[`imageData_${index}`] = window[`imageData_${index}`] || [];
+            
+            for (let file of files) {
+                if (window[`imageData_${index}`].length >= 5) break;
+                convertToBase64(file, index);
+            }
+        }
+        
+        function convertToBase64(file, index) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                window[`imageData_${index}`] = window[`imageData_${index}`] || [];
+                const newImage = e.target.result;
+                if (window[`imageData_${index}`].length < 5 && !window[`imageData_${index}`].includes(newImage)) {
+                    window[`imageData_${index}`].push(newImage);
+                    updateImagePreview(index);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function updateImagePreview(index) {
+            const preview = document.getElementById(`preview-${index}`);
+            const images = window[`imageData_${index}`] || [];
+            preview.innerHTML = images.map((img, i) => 
+                `<div style="position:relative;"><img src="${img}" class="image-thumb"><button class="remove-img" onclick="removeImage(${index}, ${i})">×</button></div>`
+            ).join('');
+            document.getElementById(`paste-${index}`).innerHTML = `${images.length}/5 images uploaded`;
+        }
+        
+        function removeImage(index, imgIndex) {
+            window[`imageData_${index}`].splice(imgIndex, 1);
+            updateImagePreview(index);
+        }
+        
+        function cancelEdit(index) {
+            document.getElementById(`edit-${index}`).style.display = 'none';
+        }
+        
+        function saveVilla(index) {
+            const newAddress = document.getElementById(`address-${index}`).value;
+            const newPrice = document.getElementById(`price-${index}`).value;
+            const newBedrooms = document.getElementById(`bedrooms-${index}`).value;
+            const newBathrooms = document.getElementById(`bathrooms-${index}`).value;
+            const newSize = document.getElementById(`size-${index}`).value;
+            const newDetails = document.getElementById(`details-${index}`).value;
+            const newImages = window[`imageData_${index}`] || [];
+            
+            if (index < villas.length) {
+                villas[index].address = newAddress;
+                villas[index].price = parseInt(newPrice);
+                villas[index].bedrooms = newBedrooms;
+                villas[index].bathrooms = newBathrooms;
+                villas[index].size = newSize;
+                villas[index].details = newDetails;
+                if (newImages.length > 0) {
+                    villas[index].images = newImages;
+                    delete villas[index].image;
+                }
+                localStorage.setItem('villasData', JSON.stringify(villas));
+            } else {
+                const saleIndex = index - villas.length;
+                const filteredSales = saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('villa'));
+                const originalIndex = saleProperties.indexOf(filteredSales[saleIndex]);
+                saleProperties[originalIndex].address = newAddress;
+                saleProperties[originalIndex].price = parseInt(newPrice);
+                saleProperties[originalIndex].bedrooms = newBedrooms;
+                saleProperties[originalIndex].bathrooms = newBathrooms;
+                saleProperties[originalIndex].squareFeet = newSize.replace(' sqft', '');
+                saleProperties[originalIndex].details = newDetails;
+                if (newImages.length > 0) {
+                    saleProperties[originalIndex].images = newImages;
+                    delete saleProperties[originalIndex].image;
+                }
+                localStorage.setItem('saleProperties', JSON.stringify(saleProperties));
+            }
+            
+            delete window[`imageData_${index}`];
+            renderVillas();
+        }
+
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (username === 'Ahad' && password === 'Ahad123') {
+                localStorage.setItem('adminLoggedIn', 'true');
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('welcomeBanner').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'block';
+                renderVillas();
+            } else {
+                alert('Invalid credentials. Use: Ahad / Ahad123');
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            document.getElementById('loginForm').style.display = 'flex';
+            document.getElementById('welcomeBanner').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            renderVillas();
+        }
+        
+        // Check if admin should stay logged in
+        if (localStorage.getItem('adminLoggedIn') === 'true') {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('welcomeBanner').style.display = 'block';
+            document.getElementById('logoutBtn').style.display = 'block';
+        }
+        
+        renderVillas();
+    </script>
+</body>
+</html>

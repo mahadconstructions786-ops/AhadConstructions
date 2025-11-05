@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pak-Sar-Land</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Helvetica Neue", Arial, sans-serif; 
+            line-height: 1.4; 
+            color: #2c2c2c; 
+            background-image: url('https://images.unsplash.com/photo-1759323050124-eb669cec0b72?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2FyYWNoaSUyMGNpdHklMjB2aWV3fGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Header */
+        .header { background: #fff; border-bottom: 1px solid #e6e6e6; padding: 16px 0; }
+        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 28px; font-weight: 700; color: #d32f2f; }
+        .tagline { font-size: 18px; font-weight: bold; color: #666; margin-left: 20px; }
+        
+        /* Navigation */
+        .nav { background: #fff; border-bottom: 1px solid #e6e6e6; }
+        .nav-content { max-width: 1200px; margin: 0 auto; display: flex; }
+        .nav-tab { padding: 16px 24px; border: none; background: none; color: #666; font-size: 14px; font-weight: 500; cursor: pointer; border-bottom: 3px solid transparent; }
+        .nav-tab.active { color: #d32f2f; border-bottom-color: #d32f2f; }
+        .nav-tab:hover { color: #d32f2f; }
+        
+        /* Main Content */
+        .main { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+        .content { display: none; }
+        .content.active { display: block; }
+        .section-title { font-size: 24px; font-weight: 600; color: #2c2c2c; margin-bottom: 24px; }
+        
+        /* Property Grid */
+        .property-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .property-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: box-shadow 0.2s; }
+        .property-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .property-image { height: 200px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 14px; }
+        .property-details { padding: 16px; }
+        .property-price { font-size: 20px; font-weight: 700; color: #2c2c2c; margin-bottom: 4px; }
+        .property-address { font-size: 14px; color: #666; margin-bottom: 8px; }
+        .property-specs { display: flex; gap: 16px; margin-bottom: 12px; }
+        .spec { font-size: 14px; color: #666; }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+        .status-badge.available { background: #e8f5e8; color: #2e7d32; }
+        .status-badge.occupied { background: #ffebee; color: #c62828; }
+        .status-badge.maintenance { background: #fff3e0; color: #ef6c00; }
+        .property-actions { margin-top: 12px; }
+        .btn-delete { background: none; border: 1px solid #e0e0e0; color: #666; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+        .btn-delete:hover { border-color: #d32f2f; color: #d32f2f; }
+        
+        /* Forms */
+        .form-container { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 600px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 14px; font-weight: 500; color: #2c2c2c; margin-bottom: 6px; }
+        .form-input { width: 100%; padding: 12px; border: 1px solid #d0d0d0; border-radius: 4px; font-size: 14px; }
+        .form-input:focus { outline: none; border-color: #d32f2f; }
+        .btn-primary { background: #d32f2f; color: #fff; border: none; padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        .btn-primary:hover { background: #b71c1c; }
+        
+        /* Tenant List */
+        .tenant-item { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .tenant-info h3 { font-size: 16px; font-weight: 600; color: #2c2c2c; margin-bottom: 4px; }
+        .login-section { position: absolute; top: 20px; right: 20px; }
+        .login-form { display: flex; gap: 10px; align-items: center; }
+        .login-input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; width: 100px; }
+        .login-btn { background: #3498db; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .logout-btn { background: #e74c3c; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .admin-only { display: none; }
+        .welcome-banner { 
+            background: #2ecc71; 
+            color: white; 
+            padding: 8px 16px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: 500; 
+            margin-right: 10px; 
+            display: none; 
+        }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; background-color: #fff; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 1; border-radius: 4px; }
+        .dropdown-content a { color: #666; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 500; }
+        .dropdown-content a:hover { background-color: #f5f5f5; color: #d32f2f; }
+        .dropdown:hover .dropdown-content { display: block; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center;">
+                <div class="logo">Pak-Sar-Land</div>
+                <div class="tagline">Karachi's Real Estate, Simplified and Supercharged</div>
+            </div>
+            <div class="login-section">
+                <div id="loginForm" class="login-form">
+                    <input type="text" class="login-input" id="username" placeholder="Username">
+                    <input type="password" class="login-input" id="password" placeholder="Password">
+                    <label style="font-size: 11px; color: #666;"><input type="checkbox" id="stayLoggedIn" style="width: auto; margin-right: 3px;"> Stay logged in</label>
+                    <button class="login-btn" onclick="login()">Login</button>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <div id="welcomeBanner" class="welcome-banner">Welcome Ahad</div>
+                    <button id="logoutBtn" class="logout-btn" style="display: none;" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <button class="nav-tab active" onclick="showTab('properties')">Rentals</button>
+            <div class="dropdown nav-tab">
+                <span>For Sale</span>
+                <div class="dropdown-content">
+                    <a href="plots.html">Plots</a>
+                    <a href="flats.html">Flats</a>
+                    <a href="villas.html">Villas</a>
+                </div>
+            </div>
+
+            <button class="nav-tab admin-only" onclick="showTab('add-property')">Add Rental</button>
+            <button class="nav-tab admin-only" onclick="showTab('add-sale')">Add Sale</button>
+
+        </div>
+    </nav>
+
+    <main class="main">
+        <!-- Rental Properties -->
+        <div id="properties" class="content active">
+            <h2 class="section-title" style="display: flex; align-items: center; justify-content: flex-start;"><img src="https://tse1.mm.bing.net/th/id/OIP.y3wz56bIWIP3im3vievhhQHaHW?rs=1&pid=ImgDetMain&o=7&rm=3" alt="M. Ahad Constructions Logo" style="height: 240px; width: auto;"></h2>
+            <div class="property-grid" id="propertyGrid"></div>
+        </div>
+
+        <!-- For Sale Properties -->
+        <div id="for-sale" class="content">
+            <h2 class="section-title">Properties For Sale</h2>
+            <div class="property-grid" id="saleGrid"></div>
+        </div>
+
+
+
+        <!-- Add Rental -->
+        <div id="add-property" class="content">
+            <h2 class="section-title">Add Rental Property</h2>
+            <div class="form-container">
+                <form id="propertyForm">
+                    <div class="form-group">
+                        <label class="form-label">Property Address</label>
+                        <input type="text" class="form-input" id="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Monthly Rent (PKR)</label>
+                        <input type="number" class="form-input" id="rent" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bedrooms</label>
+                        <input type="number" class="form-input" id="bedrooms" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bathrooms</label>
+                        <input type="number" class="form-input" id="bathrooms" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Additional Features</label>
+                        <div style="display: flex; gap: 15px; margin-top: 5px;">
+                            <label style="display: flex; align-items: center; font-weight: normal;"><input type="checkbox" id="hall" style="width: auto; margin-right: 5px;"> Hall</label>
+                            <label style="display: flex; align-items: center; font-weight: normal;"><input type="checkbox" id="dd" style="width: auto; margin-right: 5px;"> DD</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-input" id="notes" rows="3" placeholder="Additional details..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-input" id="status" required>
+                            <option value="available">Available</option>
+                            <option value="occupied">Occupied</option>
+                            <option value="maintenance">Under Maintenance</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Property</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Sale -->
+        <div id="add-sale" class="content">
+            <h2 class="section-title">Add Property For Sale</h2>
+            <div class="form-container">
+                <form id="saleForm">
+                    <div class="form-group">
+                        <label class="form-label">Property Address</label>
+                        <input type="text" class="form-input" id="saleAddress" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Sale Price (PKR)</label>
+                        <input type="number" class="form-input" id="salePrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bedrooms</label>
+                        <input type="number" class="form-input" id="saleBedrooms" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bathrooms</label>
+                        <input type="number" class="form-input" id="saleBathrooms" step="0.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Square Feet</label>
+                        <input type="number" class="form-input" id="squareFeet" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Additional Features</label>
+                        <div style="display: flex; gap: 15px; margin-top: 5px;">
+                            <label style="display: flex; align-items: center; font-weight: normal;"><input type="checkbox" id="saleHall" style="width: auto; margin-right: 5px;"> Hall</label>
+                            <label style="display: flex; align-items: center; font-weight: normal;"><input type="checkbox" id="saleDD" style="width: auto; margin-right: 5px;"> DD</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-input" id="saleNotes" rows="3" placeholder="Additional details..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Sale Property</button>
+                </form>
+            </div>
+        </div>
+
+
+    </main>
+
+    <script>
+        let properties = [];
+        let saleProperties = [];
+        let tenants = [];
+        let isLoggedIn = false;
+
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const stayLoggedIn = document.getElementById('stayLoggedIn').checked;
+            
+            if (username === 'Ahad' && password === 'Ahad123') {
+                isLoggedIn = true;
+                if (stayLoggedIn) {
+                    localStorage.setItem('adminLoggedIn', 'true');
+                }
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('welcomeBanner').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'block';
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'block');
+                renderProperties();
+                renderSaleProperties();
+                renderTenants();
+            } else {
+                alert('Invalid credentials. Use: Ahad / Ahad123');
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            localStorage.removeItem('adminLoggedIn');
+            document.getElementById('loginForm').style.display = 'flex';
+            document.getElementById('welcomeBanner').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('stayLoggedIn').checked = false;
+            document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+            renderProperties();
+            renderSaleProperties();
+            renderTenants();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function renderProperties() {
+            const grid = document.getElementById('propertyGrid');
+            grid.innerHTML = properties.map((property, index) => `
+                <div class="property-card">
+                    <div class="property-image">Property Image</div>
+                    <div class="property-details">
+                        <div class="property-price">PKR ${property.rent.toLocaleString()}/month</div>
+                        <div class="property-address">${property.address}</div>
+                        <div class="property-specs">
+                            <span class="spec">${property.bedrooms} bed</span>
+                            <span class="spec">${property.bathrooms} bath</span>
+                        </div>
+                        <span class="status-badge ${property.status}">${property.status.toUpperCase()}</span>
+                        <div class="property-actions">
+                            ${isLoggedIn ? `<button class="btn-delete" onclick="deleteProperty(${index})">Delete</button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSaleProperties() {
+            const grid = document.getElementById('saleGrid');
+            grid.innerHTML = saleProperties.map((property, index) => `
+                <div class="property-card">
+                    <div class="property-image">Property Image</div>
+                    <div class="property-details">
+                        <div class="property-price">PKR ${property.price.toLocaleString()}</div>
+                        <div class="property-address">${property.address}</div>
+                        <div class="property-specs">
+                            <span class="spec">${property.bedrooms} bed</span>
+                            <span class="spec">${property.bathrooms} bath</span>
+                            <span class="spec">${property.squareFeet} sqft</span>
+                        </div>
+                        <div class="property-actions">
+                            ${isLoggedIn ? `<button class="btn-delete" onclick="deleteSaleProperty(${index})">Delete</button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTenants() {
+            const list = document.getElementById('tenantList');
+            list.innerHTML = tenants.map((tenant, index) => `
+                <div class="tenant-item">
+                    <div class="tenant-info">
+                        <h3>${tenant.name}</h3>
+                        <p>Email: ${tenant.email} | Phone: ${tenant.phone}</p>
+                        <p>Property: ${tenant.property}</p>
+                        <p>Lease: ${tenant.leaseStart} to ${tenant.leaseEnd}</p>
+                    </div>
+                    ${isLoggedIn ? `<button class="btn-delete" onclick="deleteTenant(${index})">Remove</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function updatePropertySelect() {
+            const select = document.getElementById('tenantProperty');
+            select.innerHTML = '<option value="">Select Property</option>' + 
+                properties.filter(p => p.status === 'available').map(p => 
+                    `<option value="${p.address}">${p.address}</option>`
+                ).join('');
+        }
+
+        function deleteProperty(index) {
+            properties.splice(index, 1);
+            renderProperties();
+            updatePropertySelect();
+        }
+
+        function deleteSaleProperty(index) {
+            saleProperties.splice(index, 1);
+            localStorage.setItem('saleProperties', JSON.stringify(saleProperties));
+            renderSaleProperties();
+        }
+
+        function deleteTenant(index) {
+            const tenant = tenants[index];
+            const property = properties.find(p => p.address === tenant.property);
+            if (property) property.status = 'available';
+            tenants.splice(index, 1);
+            renderTenants();
+            renderProperties();
+            updatePropertySelect();
+        }
+
+        document.getElementById('propertyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const property = {
+                address: document.getElementById('address').value,
+                rent: parseInt(document.getElementById('rent').value),
+                bedrooms: document.getElementById('bedrooms').value,
+                bathrooms: document.getElementById('bathrooms').value,
+                hall: document.getElementById('hall').checked,
+                dd: document.getElementById('dd').checked,
+                notes: document.getElementById('notes').value,
+                status: document.getElementById('status').value
+            };
+            properties.push(property);
+            renderProperties();
+            updatePropertySelect();
+            this.reset();
+            alert('Property added successfully!');
+        });
+
+        document.getElementById('saleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const property = {
+                address: document.getElementById('saleAddress').value,
+                price: parseInt(document.getElementById('salePrice').value),
+                bedrooms: document.getElementById('saleBedrooms').value,
+                bathrooms: document.getElementById('saleBathrooms').value,
+                squareFeet: document.getElementById('squareFeet').value,
+                hall: document.getElementById('saleHall').checked,
+                dd: document.getElementById('saleDD').checked,
+                notes: document.getElementById('saleNotes').value
+            };
+            saleProperties.push(property);
+            localStorage.setItem('saleProperties', JSON.stringify(saleProperties));
+            renderSaleProperties();
+            this.reset();
+            alert('Sale property added successfully!');
+        });
+
+        document.getElementById('tenantForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const tenant = {
+                name: document.getElementById('tenantName').value,
+                email: document.getElementById('tenantEmail').value,
+                phone: document.getElementById('tenantPhone').value,
+                property: document.getElementById('tenantProperty').value,
+                leaseStart: document.getElementById('leaseStart').value,
+                leaseEnd: document.getElementById('leaseEnd').value
+            };
+            tenants.push(tenant);
+            
+            const property = properties.find(p => p.address === tenant.property);
+            if (property) property.status = 'occupied';
+            
+            renderTenants();
+            renderProperties();
+            updatePropertySelect();
+            this.reset();
+            alert('Tenant added successfully!');
+        });
+
+        // Initialize with sample data
+        properties = [
+            { address: 'DHA Phase 5, Block L', rent: 120000, bedrooms: 3, bathrooms: 2, status: 'available' },
+            { address: 'Gulshan-e-Iqbal, Block 13', rent: 85000, bedrooms: 2, bathrooms: 1, status: 'occupied' }
+        ];
+        
+        saleProperties = JSON.parse(localStorage.getItem('saleProperties')) || [
+            { address: 'Clifton Block 2', price: 25000000, bedrooms: 4, bathrooms: 3, squareFeet: 2200 },
+            { address: 'Nazimabad Block 3', price: 18000000, bedrooms: 3, bathrooms: 2, squareFeet: 1800 }
+        ];
+        
+        // Check if admin should stay logged in - run immediately
+        if (localStorage.getItem('adminLoggedIn') === 'true') {
+            isLoggedIn = true;
+            // Use setTimeout to ensure DOM elements are available
+            setTimeout(function() {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('welcomeBanner').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'block';
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'block');
+            }, 0);
+        }
+        
+        renderProperties();
+        renderSaleProperties();
+        updatePropertySelect();
+    </script>
+</body>
+</html>

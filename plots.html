@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pak-Sar-Land - Plots</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Helvetica Neue", Arial, sans-serif; 
+            line-height: 1.4; 
+            color: #2c2c2c; 
+            background-image: url('https://images.unsplash.com/photo-1759323050124-eb669cec0b72?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2FyYWNoaSUyMGNpdHklMjB2aWV3fGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Header */
+        .header { background: #fff; border-bottom: 1px solid #e6e6e6; padding: 16px 0; }
+        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 28px; font-weight: 700; color: #d32f2f; }
+        .tagline { font-size: 18px; font-weight: bold; color: #666; margin-left: 20px; }
+        
+        /* Navigation */
+        .nav { background: #fff; border-bottom: 1px solid #e6e6e6; }
+        .nav-content { max-width: 1200px; margin: 0 auto; display: flex; }
+        .nav-tab { padding: 16px 24px; border: none; background: none; color: #666; font-size: 14px; font-weight: 500; cursor: pointer; border-bottom: 3px solid transparent; text-decoration: none; }
+        .nav-tab.active { color: #d32f2f; border-bottom-color: #d32f2f; }
+        .nav-tab:hover { color: #d32f2f; }
+        .home-icon { font-size: 16px; }
+        
+        /* Main Content */
+        .main { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+        .section-title { font-size: 24px; font-weight: 600; color: #2c2c2c; margin-bottom: 24px; }
+        
+        /* Property Grid */
+        .property-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .property-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: box-shadow 0.2s; }
+        .property-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+        .property-image { height: 200px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 14px; position: relative; overflow: hidden; }
+        .image-gallery { display: flex; width: 100%; height: 100%; }
+        .image-gallery img { width: 100%; height: 100%; object-fit: cover; }
+        .image-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 5px 8px; cursor: pointer; font-size: 12px; }
+        .image-nav.prev { left: 5px; }
+        .image-nav.next { right: 5px; }
+        .image-counter { position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.7); color: white; padding: 2px 6px; font-size: 10px; border-radius: 3px; }
+        .property-details { padding: 16px; }
+        .property-price { font-size: 20px; font-weight: 700; color: #2c2c2c; margin-bottom: 4px; }
+        .property-address { font-size: 14px; color: #666; margin-bottom: 8px; }
+        .property-specs { display: flex; gap: 16px; margin-bottom: 12px; }
+        .spec { font-size: 14px; color: #666; }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+        .status-badge.available { background: #e8f5e8; color: #2e7d32; }
+        .edit-btn { background: #f39c12; color: white; padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; margin-top: 8px; }
+        .edit-btn:hover { background: #e67e22; }
+        .edit-form { display: none; background: #f8f9fa; padding: 10px; margin-top: 10px; border-radius: 4px; }
+        .edit-input { width: 100%; padding: 6px; margin: 4px 0; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+        .save-btn { background: #27ae60; color: white; padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; margin-right: 5px; }
+        .cancel-btn { background: #95a5a6; color: white; padding: 4px 8px; border: none; border-radius: 4px; font-size: 11px; cursor: pointer; }
+        .image-upload { width: 100%; padding: 6px; margin: 4px 0; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; }
+        .paste-area { width: 100%; height: 60px; border: 2px dashed #ddd; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #666; margin: 4px 0; cursor: pointer; }
+        .paste-area:hover { border-color: #999; }
+        .image-preview { display: flex; gap: 5px; margin: 5px 0; flex-wrap: wrap; }
+        .image-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 3px; border: 1px solid #ddd; position: relative; }
+        .remove-img { position: absolute; top: -5px; right: -5px; background: #e74c3c; color: white; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; }
+        .login-section { position: absolute; top: 20px; right: 20px; }
+        .login-form { display: flex; gap: 10px; align-items: center; }
+        .login-input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; width: 100px; }
+        .login-btn { background: #3498db; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .logout-btn { background: #e74c3c; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .welcome-banner { background: #2ecc71; color: white; padding: 8px 16px; border-radius: 4px; font-size: 12px; font-weight: 500; margin-right: 10px; display: none; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div style="display: flex; align-items: center;">
+                <div class="logo">Pak-Sar-Land</div>
+                <div class="tagline">Karachi's Real Estate, Simplified and Supercharged</div>
+            </div>
+            <div class="login-section">
+                <div id="loginForm" class="login-form">
+                    <input type="text" class="login-input" id="username" placeholder="Username">
+                    <input type="password" class="login-input" id="password" placeholder="Password">
+                    <button class="login-btn" onclick="login()">Login</button>
+                </div>
+                <div style="display: flex; align-items: center;">
+                    <div id="welcomeBanner" class="welcome-banner">Welcome Ahad</div>
+                    <button id="logoutBtn" class="logout-btn" style="display: none;" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="rental-management.html" class="nav-tab"><span class="home-icon">⌂</span> Home</a>
+            <a href="plots.html" class="nav-tab active">Plots</a>
+            <a href="flats.html" class="nav-tab">Flats</a>
+            <a href="villas.html" class="nav-tab">Villas</a>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div>
+            <h2 class="section-title">Plots For Sale</h2>
+            <p style="font-size: 16px; color: #666; margin-bottom: 24px;">Finding you the best deals around all over Karachi.</p>
+            <div class="property-grid" id="plotsGrid"></div>
+        </div>
+    </main>
+
+    <script>
+        const saleProperties = JSON.parse(localStorage.getItem('saleProperties')) || [];
+        const plots = JSON.parse(localStorage.getItem('plotsData')) || [
+            { address: 'DHA Phase 8, Block A', price: 15000000, size: '500 sq yards', location: 'DHA' },
+            { address: 'Bahria Town Karachi, Precinct 10', price: 8500000, size: '250 sq yards', location: 'Bahria Town' },
+            { address: 'Gulshan-e-Iqbal, Block 15', price: 4200000, size: '120 sq yards', location: 'Gulshan' },
+            { address: 'North Nazimabad, Block H', price: 6800000, size: '200 sq yards', location: 'North Nazimabad' }
+        ];
+
+        function renderPlots() {
+            const grid = document.getElementById('plotsGrid');
+            const allPlots = [...plots, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('plot'))];
+            const isAdmin = localStorage.getItem('adminLoggedIn') === 'true';
+            grid.innerHTML = allPlots.map((plot, index) => `
+                <div class="property-card">
+                    <div class="property-image">
+                        ${plot.images && plot.images.length > 0 ? 
+                            `<div class="image-gallery">
+                                <img src="${plot.images[0]}" id="img-${index}">
+                                ${plot.images.length > 1 ? `<button class="image-nav prev" onclick="prevImage(${index})">‹</button><button class="image-nav next" onclick="nextImage(${index})">›</button><div class="image-counter"><span id="counter-${index}">1</span>/${plot.images.length}</div>` : ''}
+                            </div>` : 
+                            (plot.image ? `<img src="${plot.image}" style="width:100%;height:100%;object-fit:cover;">` : 'Plot Image')
+                        }
+                    </div>
+                    <div class="property-details">
+                        <div class="property-price">PKR ${plot.price.toLocaleString()}</div>
+                        <div class="property-address">${plot.address}</div>
+                        <div class="property-specs">
+                            <span class="spec">${plot.size || plot.squareFeet + ' sqft'}</span>
+                            <span class="spec">${plot.location || 'Karachi'}</span>
+                        </div>
+                        ${plot.details ? `<p style="font-size: 12px; color: #666; margin: 8px 0;"><strong>Details:</strong> ${plot.details}</p>` : ''}
+                        <span class="status-badge available">AVAILABLE</span>
+                        ${isAdmin ? `<button class="edit-btn" onclick="editPlot(${index})">Edit</button>` : ''}
+                        <div id="edit-${index}" class="edit-form">
+                            <input type="text" class="edit-input" id="address-${index}" placeholder="Address" value="${plot.address}">
+                            <input type="text" class="edit-input" id="price-${index}" placeholder="Price" value="${plot.price}">
+                            <input type="text" class="edit-input" id="size-${index}" placeholder="Size" value="${plot.size || plot.squareFeet + ' sqft'}">
+                            <input type="text" class="edit-input" id="location-${index}" placeholder="Location/Area" value="${plot.location || 'Karachi'}">
+                            <textarea class="edit-input" id="details-${index}" placeholder="Details" rows="2">${plot.details || ''}</textarea>
+                            <input type="file" class="image-upload" id="file-${index}" accept="image/*" multiple onchange="handleFileUpload(${index})">
+                            <div class="paste-area" id="paste-${index}" onclick="document.getElementById('file-${index}').click()">Click to upload or paste images (Ctrl+V) - Max 5</div>
+                            <div class="image-preview" id="preview-${index}"></div>
+                            <button class="save-btn" onclick="savePlot(${index})">Save</button>
+                            <button class="cancel-btn" onclick="cancelEdit(${index})">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function editPlot(index) {
+            const allPlots = [...plots, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('plot'))];
+            const plot = allPlots[index];
+            window[`imageData_${index}`] = [...(plot.images || (plot.image ? [plot.image] : []))];
+            document.getElementById(`edit-${index}`).style.display = 'block';
+            updateImagePreview(index);
+            setupPasteListener(index);
+        }
+        
+        function setupPasteListener(index) {
+            document.addEventListener('paste', function(e) {
+                if (document.getElementById(`edit-${index}`).style.display === 'block') {
+                    const items = e.clipboardData.items;
+                    for (let item of items) {
+                        if (item.type.indexOf('image') !== -1) {
+                            const file = item.getAsFile();
+                            convertToBase64(file, index);
+                        }
+                    }
+                }
+            });
+        }
+        
+        let currentImageIndex = {};
+        
+        function prevImage(index) {
+            const plot = [...plots, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('plot'))][index];
+            if (!plot.images || plot.images.length <= 1) return;
+            currentImageIndex[index] = (currentImageIndex[index] || 0) - 1;
+            if (currentImageIndex[index] < 0) currentImageIndex[index] = plot.images.length - 1;
+            document.getElementById(`img-${index}`).src = plot.images[currentImageIndex[index]];
+            document.getElementById(`counter-${index}`).textContent = currentImageIndex[index] + 1;
+        }
+        
+        function nextImage(index) {
+            const plot = [...plots, ...saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('plot'))][index];
+            if (!plot.images || plot.images.length <= 1) return;
+            currentImageIndex[index] = (currentImageIndex[index] || 0) + 1;
+            if (currentImageIndex[index] >= plot.images.length) currentImageIndex[index] = 0;
+            document.getElementById(`img-${index}`).src = plot.images[currentImageIndex[index]];
+            document.getElementById(`counter-${index}`).textContent = currentImageIndex[index] + 1;
+        }
+        
+        function handleFileUpload(index) {
+            const files = document.getElementById(`file-${index}`).files;
+            window[`imageData_${index}`] = window[`imageData_${index}`] || [];
+            
+            for (let file of files) {
+                if (window[`imageData_${index}`].length >= 5) break;
+                convertToBase64(file, index);
+            }
+        }
+        
+        function convertToBase64(file, index) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                window[`imageData_${index}`] = window[`imageData_${index}`] || [];
+                const newImage = e.target.result;
+                if (window[`imageData_${index}`].length < 5 && !window[`imageData_${index}`].includes(newImage)) {
+                    window[`imageData_${index}`].push(newImage);
+                    updateImagePreview(index);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function updateImagePreview(index) {
+            const preview = document.getElementById(`preview-${index}`);
+            const images = window[`imageData_${index}`] || [];
+            preview.innerHTML = images.map((img, i) => 
+                `<div style="position:relative;"><img src="${img}" class="image-thumb"><button class="remove-img" onclick="removeImage(${index}, ${i})">×</button></div>`
+            ).join('');
+            document.getElementById(`paste-${index}`).innerHTML = `${images.length}/5 images uploaded`;
+        }
+        
+        function removeImage(index, imgIndex) {
+            window[`imageData_${index}`].splice(imgIndex, 1);
+            updateImagePreview(index);
+        }
+        
+        function cancelEdit(index) {
+            document.getElementById(`edit-${index}`).style.display = 'none';
+        }
+        
+        function savePlot(index) {
+            const newAddress = document.getElementById(`address-${index}`).value;
+            const newPrice = document.getElementById(`price-${index}`).value;
+            const newSize = document.getElementById(`size-${index}`).value;
+            const newLocation = document.getElementById(`location-${index}`).value;
+            const newDetails = document.getElementById(`details-${index}`).value;
+            const newImages = window[`imageData_${index}`] || [];
+            
+            if (index < plots.length) {
+                plots[index].address = newAddress;
+                plots[index].price = parseInt(newPrice);
+                plots[index].size = newSize;
+                plots[index].location = newLocation;
+                plots[index].details = newDetails;
+                if (newImages.length > 0) {
+                    plots[index].images = newImages;
+                    delete plots[index].image;
+                }
+                localStorage.setItem('plotsData', JSON.stringify(plots));
+            } else {
+                const saleIndex = index - plots.length;
+                const filteredSales = saleProperties.filter(p => p.notes && p.notes.toLowerCase().includes('plot'));
+                const originalIndex = saleProperties.indexOf(filteredSales[saleIndex]);
+                saleProperties[originalIndex].address = newAddress;
+                saleProperties[originalIndex].price = parseInt(newPrice);
+                saleProperties[originalIndex].squareFeet = newSize.replace(' sqft', '');
+                saleProperties[originalIndex].location = newLocation;
+                saleProperties[originalIndex].details = newDetails;
+                if (newImages.length > 0) {
+                    saleProperties[originalIndex].images = newImages;
+                    delete saleProperties[originalIndex].image;
+                }
+                localStorage.setItem('saleProperties', JSON.stringify(saleProperties));
+            }
+            
+            delete window[`imageData_${index}`];
+            renderPlots();
+        }
+
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (username === 'Ahad' && password === 'Ahad123') {
+                localStorage.setItem('adminLoggedIn', 'true');
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('welcomeBanner').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'block';
+                renderPlots();
+            } else {
+                alert('Invalid credentials. Use: Ahad / Ahad123');
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            document.getElementById('loginForm').style.display = 'flex';
+            document.getElementById('welcomeBanner').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            renderPlots();
+        }
+        
+        // Check if admin should stay logged in
+        if (localStorage.getItem('adminLoggedIn') === 'true') {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('welcomeBanner').style.display = 'block';
+            document.getElementById('logoutBtn').style.display = 'block';
+        }
+        
+        renderPlots();
+    </script>
+</body>
+</html>
